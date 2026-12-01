@@ -45,6 +45,32 @@ impl Day for Day1 {
     }
 
     fn solve1(&self) -> i64 {
-        0
+        // get min values
+        let mut min: [usize; 3] = [999;3];
+        for id in 0..999 {
+            if self.counts[id] == 0 {
+                continue;
+            }
+            for search_i in 0..3 {
+                if min[search_i] == id {
+                    break;
+                }
+                if min[search_i] == 999 || self.counts[id] < self.counts[min[search_i]] {
+                    // move back
+                    for move_i in ((search_i + 1)..3).rev() {
+                        min[move_i] = min[move_i - 1]
+                    }
+                    // set
+                    min[search_i] = id;
+                    break;
+                }
+            }
+        }
+
+        let mut res = 1;
+        for i in min {
+            res *= i as i64;
+        }
+        res
     }
 }
