@@ -3,7 +3,19 @@ mod day;
 mod template;
 #[allow(unused)]
 mod y25;
+#[allow(unused)]
+mod y26;
 
 fn main() {
-    y25::y25::run();
+    y26::y26::run();
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_day() {
+        y26::y26::test();
+    }
 }

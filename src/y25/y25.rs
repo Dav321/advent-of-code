@@ -8,15 +8,9 @@ pub fn run() {
     println!("Results: {:?} : {:?}", p0, p1);
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn test_day() {
-        let day = CurrentDay::new(include_str!("../../test.txt"));
-        let p0 = day.solve0();
-        let p1 = day.solve1();
-        println!("Test Results: {:?} : {:?}", p0, p1);
-    }
+fn test() {
+    let day = CurrentDay::new(include_str!("../../test.txt"));
+    let p0 = day.solve0();
+    let p1 = day.solve1();
+    println!("Test Results: {:?} : {:?}", p0, p1);
 }
