@@ -1,5 +1,5 @@
 use crate::day::Day;
-use crate::y26::day1::Day1 as CurrentDay;
+use crate::y26::day2::Day2 as CurrentDay;
 
 pub fn run() {
     let day = CurrentDay::new(include_str!("../../input.txt"));
