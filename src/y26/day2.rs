@@ -56,6 +56,37 @@ impl Day for Day2 {
     }
 
     fn solve1(&self) -> i64 {
-        0
+        let mut instructions: [i64; 6] = [0; 6];
+        for i in &self.instructions {
+            instructions[i.0 as usize] += 1;
+        }
+        println!("{:?}", instructions);
+
+        let mut steps = 0;
+        let mut current = Waypoint(0);
+        while instructions.iter().sum::<i64>() > 0 {
+            // calc next move
+            let mut max: Waypoint = Waypoint(0);
+            let mut max_d = 0;
+            for i in 0..6 {
+                let next = Waypoint(i);
+                if instructions[i as usize] == 0 {
+                    continue;
+                }
+                let d = next + current;
+                if d > max_d {
+                    max = next;
+                    max_d = d;
+                }
+            }
+
+            // move
+            steps += max_d as i64;
+            steps += (instructions[max.0 as usize] - 1) * 6;
+            instructions[max.0 as usize] = 0;
+            current = max;
+        }
+
+        steps
     }
 }
