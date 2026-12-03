@@ -1,15 +1,14 @@
-use std::str::FromStr;
 use crate::day::Day;
+use std::str::FromStr;
 
 pub struct Day1 {
-    counts: [u16; 999]
+    counts: [u16; 999],
 }
 
 impl Day for Day1 {
     fn new(input: &str) -> Self {
-        let ids = input.lines()
-            .map(|s| u16::from_str(s).unwrap());
-        let mut counts: [u16; 999] = [0;999];
+        let ids = input.lines().map(|s| u16::from_str(s).unwrap());
+        let mut counts: [u16; 999] = [0; 999];
         for id in ids {
             let id = id as usize;
             counts[id] += 1;
@@ -19,7 +18,7 @@ impl Day for Day1 {
 
     fn solve0(&self) -> i64 {
         // get max values
-        let mut max: [usize; 3] = [0;3];
+        let mut max: [usize; 3] = [0; 3];
         for id in 0..999 {
             for search_i in 0..3 {
                 if max[search_i] == id {
@@ -46,7 +45,7 @@ impl Day for Day1 {
 
     fn solve1(&self) -> i64 {
         // get min values
-        let mut min: [usize; 3] = [999;3];
+        let mut min: [usize; 3] = [999; 3];
         for id in 0..999 {
             if self.counts[id] == 0 {
                 continue;

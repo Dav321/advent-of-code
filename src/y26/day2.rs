@@ -1,5 +1,5 @@
-use std::ops::{Add, Sub};
 use crate::day::Day;
+use std::ops::{Add, Sub};
 
 #[derive(Debug, Copy, Clone)]
 struct Waypoint(i8);
@@ -31,7 +31,8 @@ impl Add for Waypoint {
             d
         } else if d == 0 {
             6
-        } else { // d<0
+        } else {
+            // d<0
             d + 6
         }
     }
@@ -46,7 +47,7 @@ impl Day for Day2 {
     fn solve0(&self) -> i64 {
         let mut steps = 0;
         let mut current = Waypoint(0);
-        for i in 0..self.instructions.len(){
+        for i in 0..self.instructions.len() {
             let next = self.instructions[i];
             let d = next + current;
             steps += d as i64;

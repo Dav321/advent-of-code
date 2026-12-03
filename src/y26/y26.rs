@@ -1,5 +1,7 @@
 use crate::day::Day;
-use crate::y26::day2::Day2 as CurrentDay;
+use crate::y26::day3::Day3 as CurrentDay;
+
+const INPUT: &'static str = include_str!("../../input.txt");
 
 pub fn run() {
     let day = CurrentDay::new(include_str!("../../input.txt"));

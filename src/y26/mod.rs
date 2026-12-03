@@ -1,3 +1,4 @@
-pub mod y26;
 mod day1;
 mod day2;
+mod day3;
+pub mod y26;
