@@ -21,6 +21,30 @@ pub struct Day4 {
     requirements: Vec<Vec<Color>>,
 }
 
+impl Day4 {
+    fn min_cost(requirement: &Vec<Color>) -> i64 {
+        'cost: for cost in 1.. {
+            let mut constraints = vec!['?'.into(); cost];
+            for i in 0..requirement.len() {
+                let req = requirement[i];
+                if req == '?'.into() {
+                    continue;
+                }
+
+                let offset = i % cost;
+                let constraint = constraints[offset];
+                if constraint == '?'.into() {
+                    constraints[offset] = req;
+                } else if constraint != req {
+                    continue 'cost;
+                }
+            }
+            return cost as i64;
+        }
+        unreachable!()
+    }
+}
+
 impl Day for Day4 {
     fn new(input: &str) -> Self {
         let requirements = input
@@ -31,33 +55,11 @@ impl Day for Day4 {
     }
 
     fn solve0(&self) -> i64 {
-        let mut res = 0;
-        let mut constraints = [Color(0); 8];
-        for requirement in &self.requirements {
-            'cost: for cost in 1.. {
-                constraints.fill(Color(0));
-                for i in 0..requirement.len() {
-                    let req = requirement[i];
-                    if req == '?'.into() {
-                        continue;
-                    }
-
-                    let offset = i % cost;
-                    let constraint = constraints[offset];
-                    if constraint == '?'.into() {
-                        constraints[offset] = req;
-                    } else if constraint != req {
-                        continue 'cost;
-                    }
-                }
-                res += cost as i64;
-                break 'cost;
-            }
-        }
-        res
+        self.requirements.iter().map(Self::min_cost).sum()
     }
 
     fn solve1(&self) -> i64 {
-        0
+        let requirement = self.requirements.iter().flatten().copied().collect();
+        Self::min_cost(&requirement)
     }
 }
