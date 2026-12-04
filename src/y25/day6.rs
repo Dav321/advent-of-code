@@ -1,5 +1,5 @@
 use crate::day::Day;
-use crate::y25::utils_2d::Map2d;
+use crate::utils::utils_2d::Map2d;
 use std::str::FromStr;
 
 pub struct Day6 {

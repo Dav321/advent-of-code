@@ -1,5 +1,5 @@
 use crate::day::Day;
-use crate::y25::utils_2d::Map2d;
+use crate::utils::utils_2d::Map2d;
 
 pub struct Day4 {
     map: Map2d<bool>,

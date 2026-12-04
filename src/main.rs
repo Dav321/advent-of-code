@@ -2,6 +2,8 @@ mod day;
 #[allow(unused, dead_code)]
 mod template;
 #[allow(unused)]
+mod utils;
+#[allow(unused)]
 mod y25;
 #[allow(unused)]
 mod y26;

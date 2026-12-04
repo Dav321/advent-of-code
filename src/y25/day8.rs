@@ -1,5 +1,5 @@
 use crate::day::Day;
-use crate::y25::utils_3d::Point3d;
+use crate::utils::utils_3d::Point3d;
 use std::collections::{BTreeMap, HashMap, HashSet};
 
 #[allow(dead_code)]
