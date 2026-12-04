@@ -1,5 +1,5 @@
 use crate::day::Day;
-use crate::y26::day3::Day3 as CurrentDay;
+use crate::y26::day4::Day4 as CurrentDay;
 
 const INPUT: &'static str = include_str!("../../input.txt");
 
