@@ -40,16 +40,11 @@ where
     }
 
     pub fn count(&self, filter: &dyn Fn(&T) -> bool) -> usize {
-        let mut res = 0;
-        let (x_max, y_max) = self.size();
-        for x in 0..x_max {
-            for y in 0..y_max {
-                if filter(&self.map[x][y]) {
-                    res += 1;
-                }
-            }
-        }
-        res
+        self.map
+            .iter()
+            .flatten()
+            .filter(|item| filter(item))
+            .count()
     }
 
     pub fn map(&self, mut f: impl FnMut(&T, Point2d) -> T) -> Map2d<T> {
@@ -86,6 +81,7 @@ where
 
     pub fn print(&self, fmt: impl Fn(&T) -> String) {
         let (x_max, y_max) = self.size();
+        #[allow(clippy::needless_range_loop)]
         for y in 0..y_max {
             for x in 0..x_max {
                 print!("{}", fmt(&self.map[x][y]));

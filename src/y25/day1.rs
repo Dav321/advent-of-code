@@ -30,8 +30,7 @@ impl Day for Day1 {
     fn solve1(&self) -> i64 {
         self.rotations
             .iter()
-            .map(|(d, n)| [*d].repeat(*n as usize))
-            .flatten()
+            .flat_map(|(d, n)| [*d].repeat(*n as usize))
             .fold((50, 0), |(i, res), n| {
                 let i = Self::add(i, n);
                 (i, res + if i == 0 { 1 } else { 0 })

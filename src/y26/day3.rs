@@ -57,13 +57,12 @@ impl Day for Day3 {
             .rows
             .iter()
             .enumerate()
-            .map(|(y, x)| {
+            .flat_map(|(y, x)| {
                 let y = y as i16;
                 x.iter()
                     .map(|x| Vec2d::new(*x as i16, y))
                     .collect::<Vec<Vec2d<i16>>>()
             })
-            .flatten()
             .collect();
 
         let max = self.max;
@@ -94,5 +93,5 @@ impl Day for Day3 {
 }
 
 fn factorial(n: i64) -> i64 {
-    (1..=n).fold(1, |acc, x| acc * x)
+    (1..=n).product()
 }

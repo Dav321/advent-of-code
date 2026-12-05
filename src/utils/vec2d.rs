@@ -30,13 +30,8 @@ impl<T: PartialOrd> Vec2d<T> {
     pub fn out_of_bounds(&self, min: Vec2d<T>, max: Vec2d<T>) -> bool {
         if min.x > max.x || min.y > max.y {
             panic!("lower bound greater than upper bound");
-        } else if self.x < min.x || self.y > max.x {
-            true
-        } else if self.y < min.y || self.y > max.y {
-            true
-        } else {
-            false
         }
+        (self.x < min.x || self.y > max.x) && (self.y < min.y || self.y > max.y)
     }
 }
 

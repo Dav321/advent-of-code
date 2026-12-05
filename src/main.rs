@@ -1,3 +1,5 @@
+use crate::day::Day;
+
 mod day;
 #[allow(unused, dead_code)]
 mod template;
@@ -9,7 +11,10 @@ mod y25;
 mod y26;
 
 fn main() {
-    y26::y26::run();
+    let day = y26::day5::Day5::new(include_str!("../input.txt"));
+    let p0 = day.solve0();
+    let p1 = day.solve1();
+    println!("Results: {:?} : {:?}", p0, p1);
 }
 
 #[cfg(test)]
@@ -18,6 +23,9 @@ mod tests {
 
     #[test]
     fn test_day() {
-        y26::y26::test();
+        let day = y26::day5::Day5::new(include_str!("../test.txt"));
+        let p0 = day.solve0();
+        let p1 = day.solve1();
+        println!("Test Results: {:?} : {:?}", p0, p1);
     }
 }

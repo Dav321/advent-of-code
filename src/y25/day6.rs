@@ -60,6 +60,7 @@ impl Day for Day6 {
         let mut nums: Vec<i64> = vec![];
 
         let (x_max, y_max) = self.char_map.size();
+        #[allow(clippy::needless_range_loop)]
         for x in 0..x_max {
             let mut digit = String::new();
             for y in 0..y_max {
@@ -86,7 +87,7 @@ impl Day for Day6 {
 }
 
 impl Day6 {
-    fn compute(nums: &Vec<i64>, operator: bool) -> i64 {
+    fn compute(nums: &[i64], operator: bool) -> i64 {
         let iter = nums.iter();
         if operator {
             iter.sum::<i64>()

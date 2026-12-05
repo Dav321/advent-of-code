@@ -47,6 +47,7 @@ impl Day for Day2 {
     fn solve0(&self) -> i64 {
         let mut steps = 0;
         let mut current = Waypoint(0);
+        #[allow(clippy::needless_range_loop)]
         for i in 0..self.instructions.len() {
             let next = self.instructions[i];
             let d = next + current;

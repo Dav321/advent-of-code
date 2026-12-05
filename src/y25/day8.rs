@@ -30,9 +30,8 @@ impl Day for Day8 {
         for i in 0..self.boxes.len() {
             for j in i + 1..self.boxes.len() {
                 let distance = self.boxes[i].distance2(&self.boxes[j]);
-                match map.insert(distance, (i, j)) {
-                    Some(_) => panic!("Duplicate distance"),
-                    None => (),
+                if map.insert(distance, (i, j)).is_some() {
+                    panic!("Duplicate distance")
                 }
             }
         }
@@ -68,9 +67,8 @@ impl Day for Day8 {
         for i in 0..self.boxes.len() {
             for j in i + 1..self.boxes.len() {
                 let distance = self.boxes[i].distance2(&self.boxes[j]);
-                match map.insert(distance, (i, j)) {
-                    Some(_) => panic!("Duplicate distance"),
-                    None => (),
+                if map.insert(distance, (i, j)).is_some() {
+                    panic!("Duplicate distance")
                 }
             }
         }

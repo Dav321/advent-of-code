@@ -22,9 +22,10 @@ pub struct Day4 {
 }
 
 impl Day4 {
-    fn min_cost(requirement: &Vec<Color>) -> i64 {
+    fn min_cost(requirement: &[Color]) -> i64 {
         'cost: for cost in 1.. {
             let mut constraints = vec!['?'.into(); cost];
+            #[allow(clippy::needless_range_loop)]
             for i in 0..requirement.len() {
                 let req = requirement[i];
                 if req == '?'.into() {
@@ -55,11 +56,11 @@ impl Day for Day4 {
     }
 
     fn solve0(&self) -> i64 {
-        self.requirements.iter().map(Self::min_cost).sum()
+        self.requirements.iter().map(|c| Self::min_cost(c)).sum()
     }
 
     fn solve1(&self) -> i64 {
-        let requirement = self.requirements.iter().flatten().copied().collect();
+        let requirement: Vec<Color> = self.requirements.iter().flatten().copied().collect();
         Self::min_cost(&requirement)
     }
 }

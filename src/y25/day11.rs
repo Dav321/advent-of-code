@@ -11,11 +11,7 @@ impl Day for Day11 {
         for line in input.lines() {
             let (node, children) = line.split_once(':').unwrap();
             let node = Self::name_to_u32(node);
-            let children = children
-                .split(' ')
-                .skip(1)
-                .map(|child| Self::name_to_u32(child))
-                .collect();
+            let children = children.split(' ').skip(1).map(Self::name_to_u32).collect();
             graph.insert(node, children);
         }
 

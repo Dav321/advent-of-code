@@ -67,7 +67,7 @@ impl Day for Day10 {
 
                 let lights =
                     lights
-                        .trim_matches(&['[', ']'])
+                        .trim_matches(['[', ']'])
                         .chars()
                         .rev()
                         .fold(0, |acc: u32, c| {
@@ -81,7 +81,7 @@ impl Day for Day10 {
                 let buttons_indices: Vec<Vec<usize>> = buttons
                     .split(' ')
                     .map(|s| {
-                        s.trim_matches(&['(', ')'])
+                        s.trim_matches(['(', ')'])
                             .split(',')
                             .map(|s| usize::from_str(s).unwrap())
                             .collect()
@@ -94,7 +94,7 @@ impl Day for Day10 {
                     .collect();
 
                 let joltage = joltage
-                    .trim_matches(&['{', '}'])
+                    .trim_matches(['{', '}'])
                     .split(',')
                     .map(|s| u32::from_str(s).unwrap())
                     .collect();

@@ -22,9 +22,7 @@ impl Day for Day2 {
             let mut start_decimals = Self::decimal_count(range_start) / 2;
             let end_decimals = Self::decimal_count(range_end) / 2;
 
-            if start_decimals != 0 {
-                start_decimals -= 1;
-            }
+            start_decimals = start_decimals.saturating_sub(1);
 
             let start = 10i64.pow(start_decimals);
             let end = 10i64.pow(end_decimals);

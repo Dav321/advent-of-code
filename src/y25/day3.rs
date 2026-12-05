@@ -54,6 +54,7 @@ impl Day3 {
     fn first_max(slice: &[u8], max_possible: u8) -> (u8, usize) {
         let mut max = 0;
         let mut max_value = slice[0];
+        #[allow(clippy::needless_range_loop)]
         for i in 0..slice.len() {
             let val = slice[i];
             if val > max_value {
