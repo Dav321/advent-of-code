@@ -4,8 +4,8 @@ use std::collections::BTreeSet;
 #[derive(Copy, Clone, Debug)]
 enum Button {
     Append(char),
-    Multiply(u16),
-    Divide(u16),
+    Multiply(u32),
+    Divide(u32),
     Replace(char, char),
     Octal,
     Backspace,
@@ -16,7 +16,7 @@ pub struct Day5 {
 }
 
 impl Day5 {
-    fn walk(&self, num: u16, set: &mut BTreeSet<u16>, depth: u8) {
+    fn walk(&self, num: u32, set: &mut BTreeSet<u32>, depth: u8) {
         set.insert(num);
         if depth == 3 {
             return;
@@ -26,7 +26,17 @@ impl Day5 {
         }
     }
 
-    fn press(num: u16, btn: Button) -> u16 {
+    fn walk2(&self, num: u32, set: &mut BTreeSet<u32>) {
+        if num > 9999 || set.contains(&num) {
+            return;
+        }
+        set.insert(num);
+        for button in &self.buttons {
+            self.walk2(Self::press(num, *button), set);
+        }
+    }
+
+    fn press(num: u32, btn: Button) -> u32 {
         match btn {
             Button::Append(c) => {
                 let mut s = num.to_string();
@@ -86,6 +96,8 @@ impl Day for Day5 {
     }
 
     fn solve1(&self) -> i64 {
-        0
+        let mut numbers = BTreeSet::new();
+        self.walk2(0, &mut numbers);
+        numbers.into_iter().map(|n| n as i64).sum()
     }
 }
