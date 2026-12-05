@@ -1,0 +1,91 @@
+use crate::day::Day;
+use std::collections::BTreeSet;
+
+#[derive(Copy, Clone, Debug)]
+enum Button {
+    Append(char),
+    Multiply(u16),
+    Divide(u16),
+    Replace(char, char),
+    Octal,
+    Backspace,
+}
+
+pub struct Day5 {
+    buttons: Vec<Button>,
+}
+
+impl Day5 {
+    fn walk(&self, num: u16, set: &mut BTreeSet<u16>, depth: u8) {
+        set.insert(num);
+        if depth == 3 {
+            return;
+        }
+        for button in &self.buttons {
+            self.walk(Self::press(num, *button), set, depth + 1);
+        }
+    }
+
+    fn press(num: u16, btn: Button) -> u16 {
+        match btn {
+            Button::Append(c) => {
+                let mut s = num.to_string();
+                s.push(c);
+                s.parse().unwrap()
+            }
+            Button::Multiply(n) => num * n,
+            Button::Divide(n) => num / n,
+            Button::Replace(a, b) => {
+                let mut s = num.to_string();
+                s = s.replace(a, &b.to_string());
+                s.parse().unwrap()
+            }
+            Button::Octal => {
+                let s = format!("{:o}", num);
+                s.parse().unwrap()
+            }
+            Button::Backspace => {
+                if num < 10 {
+                    0
+                } else {
+                    let mut s = num.to_string();
+                    s.pop();
+                    s.parse().unwrap()
+                }
+            }
+        }
+    }
+}
+
+impl Day for Day5 {
+    fn new(input: &str) -> Self {
+        let mut buttons = Vec::new();
+        for mut button in input.split(" ") {
+            button = button.strip_circumfix("[", "]").expect("Invalid button []");
+            let btn = match button {
+                x if x.len() == 1 => Button::Append(x.chars().next().unwrap()),
+                x if x.starts_with("*") => Button::Multiply(x.trim_prefix('*').parse().unwrap()),
+                x if x.starts_with("/") => Button::Divide(x.trim_prefix('/').parse().unwrap()),
+                x if x.contains("->") => {
+                    Button::Replace(x.chars().next().unwrap(), x.chars().nth(3).unwrap())
+                }
+                x if x.starts_with('o') => Button::Octal,
+                x if x.starts_with('b') => Button::Backspace,
+                _ => panic!("Invalid button {}", button),
+            };
+            buttons.push(btn);
+        }
+
+        Self { buttons }
+    }
+
+    fn solve0(&self) -> i64 {
+        let mut numbers = BTreeSet::new();
+        self.walk(0, &mut numbers, 0);
+        numbers.into_iter().map(|n| n as i64).sum()
+    }
+
+    fn solve1(&self) -> i64 {
+        0
+    }
+}
