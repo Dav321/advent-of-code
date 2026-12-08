@@ -6,6 +6,23 @@ pub struct Day8 {
     length: usize,
 }
 
+impl Day8 {
+    fn pos(&self, mut pos: usize) -> usize {
+        let seed_len = self.seed.len();
+
+        while pos >= seed_len {
+            let i = pos - self.seed.len();
+            let block_index = (1 + (8 * i)).isqrt().div_ceil(2);
+            let block_start = block_index * (block_index - 1) / 2;
+            let block_index = block_index - 1;
+            let block_offset = i - block_start;
+            pos = 2 * block_index - block_offset;
+        }
+
+        pos
+    }
+}
+
 impl Day for Day8 {
     fn new(input: &'static str) -> Self {
         let split = input.split_whitespace().collect::<Vec<_>>();
@@ -44,6 +61,13 @@ impl Day for Day8 {
     }
 
     fn solve1(&self) -> i64 {
-        0
+        let translate = self.seed.chars().collect::<Vec<_>>();
+        let start = 100000000000000 + self.index - 1;
+        let pass: String = (start..start + self.length)
+            .into_iter()
+            .map(|i| translate[self.pos(i)])
+            .collect();
+        println!("{}", pass);
+        -1
     }
 }
