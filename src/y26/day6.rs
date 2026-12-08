@@ -1,7 +1,6 @@
 use crate::day::Day;
 use crate::utils::utils_2d::{Map2d, Point2d};
 use std::collections::{HashMap, VecDeque};
-use std::iter::Map;
 use std::str::FromStr;
 
 pub struct Day6 {
@@ -51,21 +50,20 @@ impl Day for Day6 {
 
         //build map
         let size = edge.len();
-        let mut map = vec![Vec::from(edge)];
+        let mut map = vec![edge];
         for y in 1..size {
             map.push(Vec::new());
             for x in 0..size {
                 let top = map[y - 1][x];
                 let this = *connections[&top]
                     .iter()
-                    .filter(|n| {
+                    .find(|n| {
                         !(map[y - 1].contains(n)
                             || map
                                 .get(y.saturating_sub(2))
                                 .unwrap_or(&Vec::new())
                                 .contains(n))
                     })
-                    .next()
                     .unwrap();
                 map[y].push(this);
             }
