@@ -1,4 +1,6 @@
 use std::fmt::{Display, Formatter};
+use std::iter::Flatten;
+use std::slice::Iter;
 
 #[derive(Clone)]
 pub struct Map2d<T> {
@@ -23,6 +25,11 @@ where
 
     pub fn size(&self) -> (usize, usize) {
         (self.map.len(), self.map[0].len())
+    }
+
+    pub fn bounds(&self) -> [usize; 4] {
+        let (x, y) = self.size();
+        [0, 0, x, y]
     }
 
     pub fn rotate(&self) -> Map2d<T>
@@ -73,9 +80,10 @@ where
             };
         }
         let (x_max, y_max) = self.size();
+        let bounds = [0, 0, x_max, y_max];
         res.iter()
             .filter_map(|p| *p)
-            .filter(|p| p.inside(0, 0, x_max, y_max))
+            .filter(|p| p.is_inside(bounds))
             .collect()
     }
 
@@ -88,6 +96,10 @@ where
             }
             println!();
         }
+    }
+
+    pub fn iter(&self) -> Flatten<Iter<'_, Vec<T>>> {
+        self.map.iter().flatten()
     }
 }
 
@@ -142,8 +154,14 @@ impl Point2d {
         Some(Self::new(self.x + 1, self.y))
     }
 
-    pub fn inside(&self, x_min: usize, y_min: usize, x_max: usize, y_max: usize) -> bool {
-        self.x >= x_min && self.y >= y_min && self.x < x_max && self.y < y_max
+    /// Returns Some(self) if inside [x_min, y_min, x_max, y_max]
+    pub fn inside(self, bounds: [usize; 4]) -> Option<Self> {
+        self.is_inside(bounds).then_some(self)
+    }
+
+    /// Returns true if inside [x_min, y_min, x_max, y_max]
+    pub fn is_inside(&self, bounds: [usize; 4]) -> bool {
+        self.x >= bounds[0] && self.y >= bounds[1] && self.x < bounds[2] && self.y < bounds[3]
     }
 }
 
