@@ -1,6 +1,31 @@
+use crate::utils::utils_2d::Direction::{Down, Left, Right, Up};
 use std::fmt::{Display, Formatter};
 use std::iter::Flatten;
+use std::ops::Neg;
 use std::slice::Iter;
+
+pub const DIRS: [Direction; 4] = [Up, Down, Left, Right];
+
+#[derive(Debug, Copy, Clone, PartialEq, Eq)]
+pub enum Direction {
+    Up,
+    Down,
+    Left,
+    Right,
+}
+
+impl Neg for Direction {
+    type Output = Direction;
+
+    fn neg(self) -> Self::Output {
+        match self {
+            Up => Down,
+            Down => Up,
+            Left => Right,
+            Right => Left,
+        }
+    }
+}
 
 #[derive(Clone)]
 pub struct Map2d<T> {
@@ -152,6 +177,15 @@ impl Point2d {
             return None;
         }
         Some(Self::new(self.x + 1, self.y))
+    }
+
+    pub fn go(&self, dir: Direction) -> Option<Self> {
+        match dir {
+            Up => self.up(),
+            Down => self.down(),
+            Left => self.left(),
+            Right => self.right(),
+        }
     }
 
     /// Returns Some(self) if inside [x_min, y_min, x_max, y_max]

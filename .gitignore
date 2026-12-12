@@ -2,5 +2,6 @@
 .idea
 input.txt
 test.txt
+tmp.txt
 Cargo.lock
 .git

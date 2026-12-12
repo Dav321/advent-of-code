@@ -1,7 +1,9 @@
 use crate::day::Day;
-use crate::utils::utils_2d::{Map2d, Point2d};
+use crate::utils::utils_2d::Direction::*;
+use crate::utils::utils_2d::{DIRS, Direction, Map2d, Point2d};
 use crate::y26::day9::Tile::*;
-use std::fmt::{Display, Write};
+use rayon::iter::ParallelIterator;
+use rayon::prelude::IntoParallelRefIterator;
 
 pub struct Day9 {
     map: Map2d<Tile>,
@@ -20,30 +22,14 @@ impl Day for Day9 {
     fn solve0(&self) -> i64 {
         let mut map = self.map.clone();
         map = Self::solve_map(map);
-
-        let mut res = 0;
-        let (x_m, y_m) = map.size();
-        for x in 0..x_m {
-            for y in 0..y_m {
-                let t = map.get(Point2d::new(x, y));
-                let base = match t {
-                    Obstruction | Damaged => continue,
-                    UpDown => 2,
-                    LeftRight => 3,
-                    DownRight => 5,
-                    DownLeft => 7,
-                    UpRight => 11,
-                    UpLeft => 13,
-                };
-                let pos = 1 + x * 1000 + y;
-                res += base * pos;
-            }
-        }
-        res as i64
+        Self::cost(&map)
     }
 
     fn solve1(&self) -> i64 {
-        0
+        let map = self.map.clone();
+        let map = Self::solve_map(map);
+        let map = Self::solve_rec(map).unwrap();
+        Self::cost(&map)
     }
 }
 
@@ -63,67 +49,140 @@ impl Day9 {
         map
     }
 
+    fn solve_rec(map: Map2d<Tile>) -> Option<Map2d<Tile>> {
+        let Some(pos) = map.find_one(Damaged) else {
+            let not_obstructed = map.iter().filter(|&&t| t != Obstruction).count();
+            return (Self::bfs(&map) == not_obstructed).then_some(map);
+        };
+        Self::recompute_tile_options(pos, &map)
+            .par_iter()
+            .find_map_any(|tile| {
+                let mut map = map.clone();
+                map.set(pos, *tile);
+                map = Self::solve_map(map);
+                let not_obstructed = map.iter().filter(|&&t| t != Obstruction).count();
+                if Self::bfs(&map) < not_obstructed {
+                    return None;
+                }
+                Self::solve_rec(map)
+            })
+    }
+
+    fn cost(map: &Map2d<Tile>) -> i64 {
+        let mut cost = 0;
+        let (x_m, y_m) = map.size();
+        for x in 0..x_m {
+            for y in 0..y_m {
+                let t = map.get(Point2d::new(x, y));
+                let base = match t {
+                    Obstruction | Damaged => continue,
+                    UpDown => 2,
+                    LeftRight => 3,
+                    DownRight => 5,
+                    DownLeft => 7,
+                    UpRight => 11,
+                    UpLeft => 13,
+                };
+                let pos = 1 + x * 1000 + y;
+                cost += base * pos;
+            }
+        }
+        cost as i64
+    }
+
     fn recompute_tile(tile: Tile, pos: Point2d, map: &Map2d<Tile>) -> Tile {
         if tile != Damaged {
             return tile;
         }
-        let bounds = map.bounds();
-        let u: u8 = pos
-            .up()
-            .and_then(|p| p.inside(bounds))
-            .map(|p| map.get(p))
-            .map(|&t| match t {
-                Damaged => 1,
-                UpDown | DownRight | DownLeft => 2,
-                _ => 0,
-            })
-            .unwrap_or(0);
-        let d: u8 = pos
-            .down()
-            .and_then(|p| p.inside(bounds))
-            .map(|p| map.get(p))
-            .map(|&t| match t {
-                Damaged => 1,
-                UpLeft | UpDown | UpRight => 2,
-                _ => 0,
-            })
-            .unwrap_or(0);
-        let l: u8 = pos
-            .left()
-            .and_then(|p| p.inside(bounds))
-            .map(|p| map.get(p))
-            .map(|&t| match t {
-                Damaged => 1,
-                UpRight | LeftRight | DownRight => 2,
-                _ => 0,
-            })
-            .unwrap_or(0);
-        let r: u8 = pos
-            .right()
-            .and_then(|p| p.inside(bounds))
-            .map(|p| map.get(p))
-            .map(|&t| match t {
-                Damaged => 1,
-                UpLeft | LeftRight | DownLeft => 2,
-                _ => 0,
-            })
-            .unwrap_or(0);
-
-        match [u, d, l, r] {
-            [2, 2, a, b] if a != 2 && b != 2 => UpDown,
-            [a, b, 0, 0] if a != 0 && b != 0 => UpDown,
-            [a, b, 2, 2] if a != 2 && b != 2 => LeftRight,
-            [0, 0, a, b] if a != 0 && b != 0 => LeftRight,
-            [a, 2, 2, b] if a != 2 && b != 2 => DownLeft,
-            [0, a, b, 0] if a != 0 && b != 0 => DownLeft,
-            [a, 2, b, 2] if a != 2 && b != 2 => DownRight,
-            [0, a, 0, b] if a != 0 && b != 0 => DownRight,
-            [2, a, 2, b] if a != 2 && b != 2 => UpLeft,
-            [a, 0, b, 0] if a != 0 && b != 0 => UpLeft,
-            [2, a, b, 2] if a != 2 && b != 2 => UpRight,
-            [a, 0, 0, b] if a != 0 && b != 0 => UpRight,
-            _ => Damaged,
+        let options = Self::recompute_tile_options(pos, map);
+        if options.len() == 1 {
+            options[0]
+        } else {
+            Damaged
         }
+    }
+
+    fn recompute_tile_options(pos: Point2d, map: &Map2d<Tile>) -> Vec<Tile> {
+        let dirs = [Up, Down, Left, Right];
+        let conn = Self::connections(pos, map);
+        let two: Vec<_> = conn
+            .iter()
+            .enumerate()
+            .filter(|&(_, &c)| c == 2)
+            .map(|(i, _)| i)
+            .collect();
+
+        match two.len() {
+            2 => vec![Tile::from((dirs[two[0]], dirs[two[1]]))],
+            1 => dirs
+                .iter()
+                .zip(conn)
+                .filter(|&(_, c)| c == 1)
+                .map(|(&dir, _)| dir)
+                .map(|dir| Tile::from((dirs[two[0]], dir)))
+                .collect(),
+            0 => {
+                let dirs = conn
+                    .iter()
+                    .zip(dirs.iter())
+                    .filter(|&(c, _)| *c == 1)
+                    .map(|(_, &dir)| dir)
+                    .collect::<Vec<_>>();
+                let mut res = Vec::new();
+                for i in 0..dirs.len() {
+                    for j in i + 1..dirs.len() {
+                        res.push(Tile::from((dirs[i], dirs[j])));
+                    }
+                }
+                res
+            }
+            _ => Vec::new(),
+        }
+    }
+
+    fn bfs(map: &Map2d<Tile>) -> usize {
+        let bounds = map.bounds();
+        let mut seen = map.clone();
+        let start = map.find_one(DownRight).unwrap();
+        seen.set(start, Obstruction);
+
+        let mut stack = vec![start];
+        let mut counter = 1;
+        while let Some(current) = stack.pop() {
+            let tile = *map.get(current);
+            for dir in DIRS {
+                if !(tile.dir(dir) || tile == Damaged) {
+                    continue;
+                }
+                let Some(next) = current.go(dir).and_then(|p| p.inside(bounds)) else {
+                    continue;
+                };
+                let next_tile = *seen.get(next);
+                if !(next_tile == Damaged || next_tile.dir(-dir)) {
+                    continue;
+                }
+                seen.set(next, Obstruction);
+                counter += 1;
+                stack.push(next);
+            }
+        }
+
+        counter
+    }
+
+    fn connections(pos: Point2d, map: &Map2d<Tile>) -> [u8; 4] {
+        let bounds = map.bounds();
+        [Up, Down, Left, Right].map(|d| {
+            pos.go(d)
+                .and_then(|p| p.inside(bounds))
+                .map(|p| *map.get(p))
+                .map(|t| match t {
+                    Damaged => 1,
+                    t if t.dir(-d) => 2,
+                    _ => 0,
+                })
+                .unwrap_or(0)
+        })
     }
 }
 
@@ -140,18 +199,28 @@ enum Tile {
     UpRight,
 }
 
-impl Display for Tile {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_char(match self {
-            Obstruction => '#',
-            Damaged => '.',
-            UpDown => '|',
-            LeftRight => '-',
-            DownRight => 'F',
-            DownLeft => '7',
-            UpLeft => 'J',
-            UpRight => 'L',
-        })
+impl Tile {
+    fn dir(&self, dir: Direction) -> bool {
+        match dir {
+            Up => *self == UpDown || *self == UpLeft || *self == UpRight,
+            Down => *self == DownRight || *self == DownLeft || *self == UpDown,
+            Left => *self == LeftRight || *self == DownLeft || *self == UpLeft,
+            Right => *self == LeftRight || *self == UpRight || *self == DownRight,
+        }
+    }
+}
+
+impl From<(Direction, Direction)> for Tile {
+    fn from(value: (Direction, Direction)) -> Self {
+        match value {
+            (Up, Down) | (Down, Up) => UpDown,
+            (Left, Right) | (Right, Left) => LeftRight,
+            (Down, Right) | (Right, Down) => DownRight,
+            (Down, Left) | (Left, Down) => DownLeft,
+            (Up, Left) | (Left, Up) => UpLeft,
+            (Up, Right) | (Right, Up) => UpRight,
+            (Up, Up) | (Down, Down) | (Left, Left) | (Right, Right) => panic!("invalid state"),
+        }
     }
 }
 
