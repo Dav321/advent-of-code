@@ -142,13 +142,14 @@ where
 
 impl<T: PartialEq> Map2d<T> {
     pub fn find_one(&self, p: T) -> Option<Point2d> {
-        self.map
-            .iter()
-            .enumerate()
-            .map(|(x, vec)| (x, vec.iter().position(|x| *x == p)))
-            .filter(|(_, vec)| vec.is_some())
-            .map(|(x, y)| Point2d::new(x, y.unwrap()))
-            .next()
+        self.enumerate().find(|(_, t)| **t == p).map(|(p, _)| p)
+    }
+
+    pub fn find_all(&self, p: T) -> Vec<Point2d> {
+        self.enumerate()
+            .filter(|(_, t)| **t == p)
+            .map(|(p, _)| p)
+            .collect::<Vec<_>>()
     }
 }
 
@@ -160,7 +161,7 @@ impl<T> Index<Point2d> for Map2d<T> {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Ord, PartialOrd)]
 pub struct Point2d {
     pub x: usize,
     pub y: usize,
