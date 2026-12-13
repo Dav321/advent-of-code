@@ -1,8 +1,6 @@
 use crate::utils::utils_2d::Direction::{Down, Left, Right, Up};
 use std::fmt::{Display, Formatter};
-use std::iter::Flatten;
-use std::ops::Neg;
-use std::slice::Iter;
+use std::ops::{Index, Neg};
 
 pub const DIRS: [Direction; 4] = [Up, Down, Left, Right];
 
@@ -32,10 +30,7 @@ pub struct Map2d<T> {
     map: Vec<Vec<T>>,
 }
 
-impl<T> Map2d<T>
-where
-    T: Clone,
-{
+impl<T> Map2d<T> {
     pub fn new(map: Vec<Vec<T>>) -> Self {
         Self { map }
     }
@@ -57,41 +52,12 @@ where
         [0, 0, x, y]
     }
 
-    pub fn rotate(&self) -> Map2d<T>
-    where
-        T: Default,
-    {
-        let mut new: Vec<Vec<T>> = vec![vec![T::default(); self.map.len()]; self.map[0].len()];
-        let (x_max, y_max) = self.size();
-        for x in 0..x_max {
-            for y in 0..y_max {
-                new[y][x] = self.map[x][y].clone();
-            }
-        }
-        Map2d::new(new)
-    }
-
     pub fn count(&self, filter: &dyn Fn(&T) -> bool) -> usize {
         self.map
             .iter()
             .flatten()
             .filter(|item| filter(item))
             .count()
-    }
-
-    pub fn map(&self, mut f: impl FnMut(&T, Point2d) -> T) -> Map2d<T> {
-        let mut new = self.map.clone();
-        let (x_max, y_max) = self.size();
-        for x in 0..x_max {
-            for y in 0..y_max {
-                new[x][y] = f(&self.map[x][y], Point2d::new(x, y));
-            }
-        }
-        Map2d::new(new)
-    }
-
-    pub fn inner(&self) -> Vec<Vec<T>> {
-        self.map.clone()
     }
 
     pub fn neighbours(&self, p: Point2d, vertical: bool) -> Vec<Point2d> {
@@ -112,6 +78,10 @@ where
             .collect()
     }
 
+    pub fn inner_ref(&self) -> &Vec<Vec<T>> {
+        &self.map
+    }
+
     pub fn print(&self, fmt: impl Fn(&T) -> String) {
         let (x_max, y_max) = self.size();
         #[allow(clippy::needless_range_loop)]
@@ -123,8 +93,50 @@ where
         }
     }
 
-    pub fn iter(&self) -> Flatten<Iter<'_, Vec<T>>> {
+    pub fn iter(&self) -> impl Iterator<Item = &T> {
         self.map.iter().flatten()
+    }
+
+    pub fn enumerate(&self) -> impl Iterator<Item = (Point2d, &T)> {
+        self.map.iter().enumerate().flat_map(|(x, v)| {
+            v.iter()
+                .enumerate()
+                .map(move |(y, t)| (Point2d::new(x, y), t))
+        })
+    }
+}
+
+impl<T> Map2d<T>
+where
+    T: Clone,
+{
+    pub fn rotate(&self) -> Map2d<T>
+    where
+        T: Default,
+    {
+        let mut new: Vec<Vec<T>> = vec![vec![T::default(); self.map.len()]; self.map[0].len()];
+        let (x_max, y_max) = self.size();
+        for x in 0..x_max {
+            for y in 0..y_max {
+                new[y][x] = self.map[x][y].clone();
+            }
+        }
+        Map2d::new(new)
+    }
+
+    pub fn map(&self, mut f: impl FnMut(&T, Point2d) -> T) -> Map2d<T> {
+        let mut new = self.map.clone();
+        let (x_max, y_max) = self.size();
+        for x in 0..x_max {
+            for y in 0..y_max {
+                new[x][y] = f(&self.map[x][y], Point2d::new(x, y));
+            }
+        }
+        Map2d::new(new)
+    }
+
+    pub fn inner(&self) -> Vec<Vec<T>> {
+        self.map.clone()
     }
 }
 
@@ -137,6 +149,14 @@ impl<T: PartialEq> Map2d<T> {
             .filter(|(_, vec)| vec.is_some())
             .map(|(x, y)| Point2d::new(x, y.unwrap()))
             .next()
+    }
+}
+
+impl<T> Index<Point2d> for Map2d<T> {
+    type Output = T;
+
+    fn index(&self, index: Point2d) -> &Self::Output {
+        self.get(index)
     }
 }
 
