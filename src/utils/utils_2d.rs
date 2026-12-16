@@ -1,10 +1,10 @@
 use crate::utils::utils_2d::Direction::{Down, Left, Right, Up};
 use std::fmt::{Display, Formatter};
-use std::ops::{Index, Neg};
+use std::ops::{Index, IndexMut, Neg};
 
 pub const DIRS: [Direction; 4] = [Up, Down, Left, Right];
 
-#[derive(Debug, Copy, Clone, PartialEq, Eq)]
+#[derive(Debug, Copy, Clone, PartialEq, Eq, Hash)]
 pub enum Direction {
     Up,
     Down,
@@ -25,6 +25,17 @@ impl Neg for Direction {
     }
 }
 
+impl Display for Direction {
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
+        f.write_str(match self {
+            Up => "Up",
+            Down => "Down",
+            Left => "Left",
+            Right => "Right",
+        })
+    }
+}
+
 #[derive(Clone)]
 pub struct Map2d<T> {
     map: Vec<Vec<T>>,
@@ -37,6 +48,10 @@ impl<T> Map2d<T> {
 
     pub fn get(&self, p: Point2d) -> &T {
         &self.map[p.x][p.y]
+    }
+
+    pub fn get_mut(&mut self, p: Point2d) -> &mut T {
+        &mut self.map[p.x][p.y]
     }
 
     pub fn set(&mut self, p: Point2d, value: T) {
@@ -161,6 +176,12 @@ impl<T> Index<Point2d> for Map2d<T> {
     }
 }
 
+impl<T> IndexMut<Point2d> for Map2d<T> {
+    fn index_mut(&mut self, index: Point2d) -> &mut Self::Output {
+        self.get_mut(index)
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Ord, PartialOrd)]
 pub struct Point2d {
     pub x: usize,
@@ -173,31 +194,19 @@ impl Point2d {
     }
 
     pub fn up(&self) -> Option<Self> {
-        if self.y == 0 {
-            return None;
-        }
-        Some(Self::new(self.x, self.y - 1))
+        self.y.checked_sub(1).map(|y| Self::new(self.x, y))
     }
 
     pub fn down(&self) -> Option<Self> {
-        if self.y == usize::MAX {
-            return None;
-        }
-        Some(Self::new(self.x, self.y + 1))
+        self.y.checked_add(1).map(|y| Self::new(self.x, y))
     }
 
     pub fn left(&self) -> Option<Self> {
-        if self.x == 0 {
-            return None;
-        }
-        Some(Self::new(self.x - 1, self.y))
+        self.x.checked_sub(1).map(|x| Self::new(x, self.y))
     }
 
     pub fn right(&self) -> Option<Self> {
-        if self.x == usize::MAX {
-            return None;
-        }
-        Some(Self::new(self.x + 1, self.y))
+        self.x.checked_add(1).map(|x| Self::new(x, self.y))
     }
 
     pub fn go(&self, dir: Direction) -> Option<Self> {

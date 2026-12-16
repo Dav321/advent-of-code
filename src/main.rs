@@ -1,5 +1,5 @@
 use crate::day::Day;
-use y26::day11::Day11 as CurrentDay;
+use y26::day12::Day12 as CurrentDay;
 
 mod day;
 #[allow(unused, dead_code)]
