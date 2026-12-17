@@ -1,4 +1,4 @@
-use crate::day::Day;
+use crate::day::{Day, Solution};
 use std::array;
 
 pub struct Day12 {
@@ -47,15 +47,15 @@ impl Day for Day12 {
         Self { presents, trees }
     }
 
-    fn solve0(&self) -> i64 {
+    fn solve0(&self) -> impl Solution {
         self.trees
             .iter()
             .map(|((x, y), presents)| ((x / 3) * (y / 3), presents.iter().sum::<usize>()))
             .filter(|(possible, presents)| presents <= possible)
-            .count() as i64
+            .count()
     }
 
-    fn solve1(&self) -> i64 {
+    fn solve1(&self) -> impl Solution {
         0
     }
 }

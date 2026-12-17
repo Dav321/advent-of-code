@@ -1,4 +1,4 @@
-use crate::day::Day;
+use crate::day::{Day, Solution};
 
 #[derive(Copy, Clone, Eq, PartialEq, Default, Debug)]
 struct Instruction {
@@ -54,7 +54,7 @@ impl Day for Day11 {
         Self { instructions }
     }
 
-    fn solve0(&self) -> i64 {
+    fn solve0(&self) -> impl Solution {
         let mut num = 2026;
         for instruction in &self.instructions {
             if let Some(cond) = instruction.cond
@@ -76,7 +76,7 @@ impl Day for Day11 {
         num
     }
 
-    fn solve1(&self) -> i64 {
+    fn solve1(&self) -> impl Solution {
         let mut stack: Vec<(i64, i64)> = vec![(2026, 2026)];
         for instruction in self.instructions.iter().rev() {
             stack = stack
@@ -86,7 +86,7 @@ impl Day for Day11 {
             stack.sort_unstable();
             stack = Self::combine_ranges(stack);
         }
-        stack.iter().map(|(min, max)| max - min + 1).sum()
+        stack.iter().map(|(min, max)| max - min + 1).sum::<i64>()
     }
 }
 

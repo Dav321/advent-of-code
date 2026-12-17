@@ -1,4 +1,4 @@
-use crate::day::Day;
+use crate::day::{Day, Solution};
 use crate::utils::utils_2d::Direction::*;
 use crate::utils::utils_2d::{DIRS, Direction, Map2d, Point2d};
 use crate::y26::day9::Tile::*;
@@ -19,13 +19,13 @@ impl Day for Day9 {
         Self { map }
     }
 
-    fn solve0(&self) -> i64 {
+    fn solve0(&self) -> impl Solution {
         let mut map = self.map.clone();
         map = Self::solve_map(map);
         Self::cost(&map)
     }
 
-    fn solve1(&self) -> i64 {
+    fn solve1(&self) -> impl Solution {
         let map = self.map.clone();
         let map = Self::solve_map(map);
         let map = Self::solve_rec(map).unwrap();
@@ -68,7 +68,7 @@ impl Day9 {
             })
     }
 
-    fn cost(map: &Map2d<Tile>) -> i64 {
+    fn cost(map: &Map2d<Tile>) -> usize {
         let mut cost = 0;
         let (x_m, y_m) = map.size();
         for x in 0..x_m {
@@ -87,7 +87,7 @@ impl Day9 {
                 cost += base * pos;
             }
         }
-        cost as i64
+        cost
     }
 
     fn recompute_tile(tile: Tile, pos: Point2d, map: &Map2d<Tile>) -> Tile {

@@ -1,4 +1,4 @@
-use crate::day::Day;
+use crate::day::{Day, Solution};
 
 #[derive(Copy, Clone, Debug, Eq, PartialEq)]
 struct Color(u8);
@@ -22,7 +22,7 @@ pub struct Day4 {
 }
 
 impl Day4 {
-    fn min_cost(requirement: &[Color]) -> i64 {
+    fn min_cost(requirement: &[Color]) -> usize {
         'cost: for cost in 1.. {
             let mut constraints = vec!['?'.into(); cost];
             #[allow(clippy::needless_range_loop)]
@@ -40,7 +40,7 @@ impl Day4 {
                     continue 'cost;
                 }
             }
-            return cost as i64;
+            return cost;
         }
         unreachable!()
     }
@@ -55,11 +55,14 @@ impl Day for Day4 {
         Self { requirements }
     }
 
-    fn solve0(&self) -> i64 {
-        self.requirements.iter().map(|c| Self::min_cost(c)).sum()
+    fn solve0(&self) -> impl Solution {
+        self.requirements
+            .iter()
+            .map(|c| Self::min_cost(c))
+            .sum::<usize>()
     }
 
-    fn solve1(&self) -> i64 {
+    fn solve1(&self) -> impl Solution {
         let requirement: Vec<Color> = self.requirements.iter().flatten().copied().collect();
         Self::min_cost(&requirement)
     }

@@ -1,4 +1,4 @@
-use crate::day::Day;
+use crate::day::{Day, Solution};
 use std::collections::HashMap;
 use z3::Solver;
 use z3::ast::{Complex, Int, Real};
@@ -67,14 +67,13 @@ impl Day for Day7 {
         Self { coords }
     }
 
-    fn solve0(&self) -> i64 {
+    fn solve0(&self) -> impl Solution {
         let map = self.coords.iter().copied().collect();
         let (x, y) = Self::solve_rec(&map, "SHOVEL");
-        println!("{},{}", x, y);
-        -1
+        format!("{},{}", x, y)
     }
 
-    fn solve1(&self) -> i64 {
+    fn solve1(&self) -> impl Solution {
         let solver = Solver::new();
         let mut vars = HashMap::new();
         for (id, coord) in &self.coords {
@@ -108,10 +107,9 @@ impl Day for Day7 {
                 .zip(solution.iter())
                 .collect::<HashMap<_, _>>();
             if let Some(((x, 1), (y, 1))) = vars["X"].as_rationals() {
-                println!("{},{}", x, y);
-                break;
+                return format!("{},{}", x, y);
             }
         }
-        -1
+        panic!("No solution found");
     }
 }

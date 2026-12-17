@@ -1,4 +1,4 @@
-use crate::day::Day;
+use crate::day::{Day, Solution};
 use crate::utils::utils_2d::Map2d;
 
 pub struct Day4 {
@@ -17,7 +17,7 @@ impl Day for Day4 {
         }
     }
 
-    fn solve0(&self) -> i64 {
+    fn solve0(&self) -> impl Solution {
         self.map
             .map(|cell, p| {
                 if !*cell {
@@ -31,10 +31,10 @@ impl Day for Day4 {
                     .count();
                 n < 4
             })
-            .count(&|p| *p) as i64
+            .count(&|p| *p)
     }
 
-    fn solve1(&self) -> i64 {
+    fn solve1(&self) -> impl Solution {
         let mut last = self.map.count(&|cell| *cell);
         let initial = last;
         let mut current = last + 1;
@@ -56,6 +56,6 @@ impl Day for Day4 {
             current = map.count(&|cell| *cell);
         }
 
-        (initial - current) as i64
+        (initial - current)
     }
 }

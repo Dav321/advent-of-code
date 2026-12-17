@@ -1,4 +1,4 @@
-use crate::day::Day;
+use crate::day::{Day, Solution};
 use crate::utils::vec2d::Vec2d;
 
 pub struct Day3 {
@@ -30,7 +30,7 @@ impl Day for Day3 {
         Self { rows, max }
     }
 
-    fn solve0(&self) -> i64 {
+    fn solve0(&self) -> impl Solution {
         //search for pairs in all rows
         let mut res: i64 = 0;
         for i in 0..self.rows.len() {
@@ -51,7 +51,7 @@ impl Day for Day3 {
         res
     }
 
-    fn solve1(&self) -> i64 {
+    fn solve1(&self) -> impl Solution {
         let mut res: i64 = 0;
         let pos: Vec<Vec2d<i16>> = self
             .rows

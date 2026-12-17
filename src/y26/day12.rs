@@ -1,4 +1,4 @@
-use crate::day::Day;
+use crate::day::{Day, Solution};
 use crate::utils::utils_2d::Direction::{Down, Left, Right, Up};
 use crate::utils::utils_2d::{DIRS, Direction, Map2d, Point2d};
 use std::collections::HashMap;
@@ -31,7 +31,7 @@ impl Day for Day12 {
         Self { recursive, mundane }
     }
 
-    fn solve0(&self) -> i64 {
+    fn solve0(&self) -> impl Solution {
         let mut prev: HashMap<char, Room> = self
             .mundane
             .iter()
@@ -49,7 +49,7 @@ impl Day for Day12 {
         room.left_right.unwrap() - 1
     }
 
-    fn solve1(&self) -> i64 {
+    fn solve1(&self) -> impl Solution {
         0
     }
 }

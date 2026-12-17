@@ -1,4 +1,4 @@
-use crate::day::Day;
+use crate::day::{Day, Solution};
 use crate::utils::utils_2d::{Line2d, Point2d, Rect2d};
 use std::str::FromStr;
 
@@ -17,7 +17,7 @@ impl Day for Day9 {
         Self { tiles }
     }
 
-    fn solve0(&self) -> i64 {
+    fn solve0(&self) -> impl Solution {
         let mut largest_area = 0;
         for i in 0..self.tiles.len() {
             for j in (i + 1)..self.tiles.len() {
@@ -29,10 +29,10 @@ impl Day for Day9 {
             }
         }
 
-        largest_area as i64
+        largest_area
     }
 
-    fn solve1(&self) -> i64 {
+    fn solve1(&self) -> impl Solution {
         let polygon_lines: Vec<Line2d> = self
             .tiles
             .iter()
@@ -68,7 +68,7 @@ impl Day for Day9 {
             }
         }
 
-        largest_area as i64
+        largest_area
     }
 }
 

@@ -1,4 +1,4 @@
-use crate::day::Day;
+use crate::day::{Day, Solution};
 use std::collections::HashSet;
 use std::str::FromStr;
 
@@ -16,7 +16,7 @@ impl Day for Day2 {
         Self { ranges }
     }
 
-    fn solve0(&self) -> i64 {
+    fn solve0(&self) -> impl Solution {
         let mut res = 0;
         for (range_start, range_end) in self.ranges.clone() {
             let mut start_decimals = Self::decimal_count(range_start) / 2;
@@ -39,7 +39,7 @@ impl Day for Day2 {
         res
     }
 
-    fn solve1(&self) -> i64 {
+    fn solve1(&self) -> impl Solution {
         let mut res = HashSet::new();
         for (range_start, range_end) in self.ranges.clone() {
             let end_decimals = Self::decimal_count(range_end) / 2;
@@ -60,7 +60,7 @@ impl Day for Day2 {
             }
         }
 
-        res.iter().sum()
+        res.iter().sum::<i64>()
     }
 }
 

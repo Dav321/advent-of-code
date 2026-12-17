@@ -1,4 +1,4 @@
-use crate::day::Day;
+use crate::day::{Day, Solution};
 use std::collections::{HashSet, VecDeque};
 use std::str::FromStr;
 
@@ -111,11 +111,11 @@ impl Day for Day10 {
         Self { machines }
     }
 
-    fn solve0(&self) -> i64 {
-        self.machines.iter().map(Machine::solve0).sum::<u32>() as i64
+    fn solve0(&self) -> impl Solution {
+        self.machines.iter().map(Machine::solve0).sum::<u32>()
     }
 
-    fn solve1(&self) -> i64 {
-        self.machines.iter().map(Machine::solve1).sum::<u32>() as i64
+    fn solve1(&self) -> impl Solution {
+        self.machines.iter().map(Machine::solve1).sum::<u32>()
     }
 }

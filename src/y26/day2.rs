@@ -1,4 +1,4 @@
-use crate::day::Day;
+use crate::day::{Day, Solution};
 use std::ops::{Add, Sub};
 
 #[derive(Debug, Copy, Clone)]
@@ -44,7 +44,7 @@ impl Day for Day2 {
         Self { instructions }
     }
 
-    fn solve0(&self) -> i64 {
+    fn solve0(&self) -> impl Solution {
         let mut steps = 0;
         let mut current = Waypoint(0);
         #[allow(clippy::needless_range_loop)]
@@ -57,7 +57,7 @@ impl Day for Day2 {
         steps
     }
 
-    fn solve1(&self) -> i64 {
+    fn solve1(&self) -> impl Solution {
         let mut instructions: [i64; 6] = [0; 6];
         for i in &self.instructions {
             instructions[i.0 as usize] += 1;

@@ -1,4 +1,4 @@
-use crate::day::Day;
+use crate::day::{Day, Solution};
 use crate::utils::utils_3d::Point3d;
 use std::collections::{BTreeMap, HashMap, HashSet};
 
@@ -25,7 +25,7 @@ impl Day for Day8 {
         Self { boxes }
     }
 
-    fn solve0(&self) -> i64 {
+    fn solve0(&self) -> impl Solution {
         let mut map = BTreeMap::new();
         for i in 0..self.boxes.len() {
             for j in i + 1..self.boxes.len() {
@@ -62,7 +62,7 @@ impl Day for Day8 {
         groups[0] * groups[1] * groups[2]
     }
 
-    fn solve1(&self) -> i64 {
+    fn solve1(&self) -> impl Solution {
         let mut map = BTreeMap::new();
         for i in 0..self.boxes.len() {
             for j in i + 1..self.boxes.len() {

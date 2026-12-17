@@ -1,4 +1,4 @@
-use crate::day::Day;
+use crate::day::{Day, Solution};
 use std::collections::BTreeSet;
 
 #[derive(Copy, Clone, Debug)]
@@ -89,15 +89,15 @@ impl Day for Day5 {
         Self { buttons }
     }
 
-    fn solve0(&self) -> i64 {
+    fn solve0(&self) -> impl Solution {
         let mut numbers = BTreeSet::new();
         self.walk(0, &mut numbers, 0);
-        numbers.into_iter().map(|n| n as i64).sum()
+        numbers.into_iter().sum::<u32>()
     }
 
-    fn solve1(&self) -> i64 {
+    fn solve1(&self) -> impl Solution {
         let mut numbers = BTreeSet::new();
         self.walk2(0, &mut numbers);
-        numbers.into_iter().map(|n| n as i64).sum()
+        numbers.into_iter().sum::<u32>()
     }
 }

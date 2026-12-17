@@ -1,4 +1,4 @@
-use crate::day::Day;
+use crate::day::{Day, Solution};
 use std::str::FromStr;
 
 pub struct Day3 {
@@ -19,7 +19,7 @@ impl Day for Day3 {
         Self { banks }
     }
 
-    fn solve0(&self) -> i64 {
+    fn solve0(&self) -> impl Solution {
         let mut res = 0;
         for bank in self.banks.clone() {
             let (first, first_i) = Day3::first_max(&bank[..bank.len() - 1], 9);
@@ -30,7 +30,7 @@ impl Day for Day3 {
         res
     }
 
-    fn solve1(&self) -> i64 {
+    fn solve1(&self) -> impl Solution {
         let mut res = 0;
         for bank in self.banks.clone() {
             let mut joltage = 0;

@@ -1,4 +1,4 @@
-use crate::day::Day;
+use crate::day::{Day, Solution};
 
 pub struct Day8 {
     seed: &'static str,
@@ -37,7 +37,7 @@ impl Day for Day8 {
         }
     }
 
-    fn solve0(&self) -> i64 {
+    fn solve0(&self) -> impl Solution {
         let translate = self.seed.chars().collect::<Vec<_>>();
         let mut pass: Vec<u8> = Vec::new();
         for i in 0..self.seed.len() as u8 {
@@ -53,21 +53,19 @@ impl Day for Day8 {
             n += 1;
         }
 
+        let mut s = String::new();
         for i in self.index - 1..self.index + self.length - 1 {
-            print!("{}", translate[pass[i] as usize]);
+            s.push_str(&format!("{}", translate[pass[i] as usize]));
         }
-        println!();
-        -1
+        s
     }
 
-    fn solve1(&self) -> i64 {
+    fn solve1(&self) -> impl Solution {
         let translate = self.seed.chars().collect::<Vec<_>>();
         let start = 100000000000000 + self.index - 1;
-        let pass: String = (start..start + self.length)
+        (start..start + self.length)
             .into_iter()
             .map(|i| translate[self.pos(i)])
-            .collect();
-        println!("{}", pass);
-        -1
+            .collect::<String>()
     }
 }

@@ -1,4 +1,4 @@
-use crate::day::Day;
+use crate::day::{Day, Solution};
 use crate::utils::utils_2d::Map2d;
 use std::str::FromStr;
 
@@ -41,7 +41,7 @@ impl Day for Day6 {
         }
     }
 
-    fn solve0(&self) -> i64 {
+    fn solve0(&self) -> impl Solution {
         let nums = self.numbers.inner();
 
         let mut res = 0;
@@ -52,7 +52,7 @@ impl Day for Day6 {
         res
     }
 
-    fn solve1(&self) -> i64 {
+    fn solve1(&self) -> impl Solution {
         let map = self.char_map.inner();
 
         let mut res = 0;

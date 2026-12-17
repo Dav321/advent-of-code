@@ -1,4 +1,4 @@
-use crate::day::Day;
+use crate::day::{Day, Solution};
 use std::str::FromStr;
 
 pub struct Day1 {
@@ -16,7 +16,7 @@ impl Day for Day1 {
         Self { counts }
     }
 
-    fn solve0(&self) -> i64 {
+    fn solve0(&self) -> impl Solution {
         // get max values
         let mut max: [usize; 3] = [0; 3];
         for id in 0..999 {
@@ -38,12 +38,12 @@ impl Day for Day1 {
 
         let mut res = 1;
         for i in max {
-            res *= i as i64;
+            res *= i;
         }
         res
     }
 
-    fn solve1(&self) -> i64 {
+    fn solve1(&self) -> impl Solution {
         // get min values
         let mut min: [usize; 3] = [999; 3];
         for id in 0..999 {
@@ -68,7 +68,7 @@ impl Day for Day1 {
 
         let mut res = 1;
         for i in min {
-            res *= i as i64;
+            res *= i;
         }
         res
     }

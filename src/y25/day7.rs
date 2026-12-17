@@ -1,4 +1,4 @@
-use crate::day::Day;
+use crate::day::{Day, Solution};
 use std::collections::{HashMap, HashSet};
 
 pub struct Day7 {
@@ -17,7 +17,7 @@ impl Day for Day7 {
         Self { map }
     }
 
-    fn solve0(&self) -> i64 {
+    fn solve0(&self) -> impl Solution {
         let map = self.map.clone();
         let start = map.first().unwrap().iter().position(|b| *b).unwrap();
 
@@ -38,7 +38,7 @@ impl Day for Day7 {
         res
     }
 
-    fn solve1(&self) -> i64 {
+    fn solve1(&self) -> impl Solution {
         let map = self.map.clone();
         let start = map.first().unwrap().iter().position(|b| *b).unwrap();
 
@@ -54,6 +54,6 @@ impl Day for Day7 {
             }
         }
 
-        positions.values().sum()
+        positions.values().sum::<i64>()
     }
 }

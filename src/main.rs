@@ -1,4 +1,4 @@
-use crate::day::Day;
+use crate::day::{Day, Solution};
 use y26::day12::Day12 as CurrentDay;
 
 mod day;
@@ -15,7 +15,10 @@ fn main() {
     let day = CurrentDay::new(include_str!("../input.txt"));
     let p0 = day.solve0();
     let p1 = day.solve1();
-    println!("Results: {:?} : {:?}", p0, p1);
+    print!("Results:\nPart 0:\t");
+    p0.print();
+    print!("\nPart 1:\t");
+    p1.print();
 }
 
 #[cfg(test)]
@@ -27,6 +30,9 @@ mod tests {
         let day = CurrentDay::new(include_str!("../test.txt"));
         let p0 = day.solve0();
         let p1 = day.solve1();
-        println!("Test Results: {:?} : {:?}", p0, p1);
+        print!("Test Results:\nPart 0:\t");
+        p0.print();
+        print!("\nPart 1:\t");
+        p1.print();
     }
 }

@@ -1,4 +1,4 @@
-use crate::day::Day;
+use crate::day::{Day, Solution};
 use std::collections::HashMap;
 
 pub struct Day11 {
@@ -18,7 +18,7 @@ impl Day for Day11 {
         Self { graph }
     }
 
-    fn solve0(&self) -> i64 {
+    fn solve0(&self) -> impl Solution {
         let you = Self::name_to_u32("you");
         let out = Self::name_to_u32("out");
 
@@ -27,7 +27,7 @@ impl Day for Day11 {
         self.dfs(you, out, &mut cache)
     }
 
-    fn solve1(&self) -> i64 {
+    fn solve1(&self) -> impl Solution {
         let svr = Self::name_to_u32("svr");
         let dac = Self::name_to_u32("dac");
         let fft = Self::name_to_u32("fft");

@@ -1,4 +1,4 @@
-use crate::day::Day;
+use crate::day::{Day, Solution};
 use crate::utils::utils_2d::{Map2d, Point2d};
 use std::collections::{HashMap, VecDeque};
 use std::str::FromStr;
@@ -73,12 +73,12 @@ impl Day for Day6 {
         Self { map }
     }
 
-    fn solve0(&self) -> i64 {
+    fn solve0(&self) -> impl Solution {
         let size = self.map.inner().len();
-        *self.map.get(Point2d::new(size / 2, size / 2)) as i64
+        *self.map.get(Point2d::new(size / 2, size / 2))
     }
 
-    fn solve1(&self) -> i64 {
+    fn solve1(&self) -> impl Solution {
         let nodes = [1, 2, 3];
         let coords: [(i8, i8); 3] = [(47, 30), (29, 59), (56, 35)];
         let actual: Vec<(i8, i8)> = [
@@ -117,7 +117,6 @@ impl Day for Day6 {
             })
             .unwrap();
 
-        println!("{},{}", new.0, new.1);
-        -1
+        format!("{},{}", new.0, new.1)
     }
 }

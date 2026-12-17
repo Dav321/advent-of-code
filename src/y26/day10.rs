@@ -1,4 +1,4 @@
-use crate::day::Day;
+use crate::day::{Day, Solution};
 use crate::utils::utils_2d::{DIRS, Direction, Map2d, Point2d};
 use crate::y26::day10::Tile::*;
 use std::cmp::Reverse;
@@ -22,7 +22,7 @@ impl Day for Day10 {
         Self { maps }
     }
 
-    fn solve0(&self) -> i64 {
+    fn solve0(&self) -> impl Solution {
         let mut res = 1;
         for map in &self.maps {
             let distance = Self::distance_map(map);
@@ -36,7 +36,7 @@ impl Day for Day10 {
         res
     }
 
-    fn solve1(&self) -> i64 {
+    fn solve1(&self) -> impl Solution {
         let mut res = 1;
         for map in &self.maps {
             res *= Self::broadcast(map);
@@ -75,7 +75,7 @@ impl Day10 {
         distance
     }
 
-    fn broadcast(map: &Map2d<Tile>) -> i64 {
+    fn broadcast(map: &Map2d<Tile>) -> u16 {
         let bounds = map.bounds();
         let distance = Self::distance_map(map);
         let heuristic = |p: &Vec<Point2d>| p.iter().map(|&p| distance[p]).max().unwrap();
@@ -97,7 +97,7 @@ impl Day10 {
         while let Some(Reverse((_, positions))) = heap.pop() {
             let d = best[&positions];
             if positions.iter().all(|&p| map[p] == Shelter) {
-                return d as i64;
+                return d;
             }
             let d = d + 1;
             for mov in moves(&positions) {

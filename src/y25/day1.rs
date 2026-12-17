@@ -1,4 +1,4 @@
-use crate::day::Day;
+use crate::day::{Day, Solution};
 use std::str::FromStr;
 
 pub struct Day1 {
@@ -15,7 +15,7 @@ impl Day for Day1 {
         Self { rotations }
     }
 
-    fn solve0(&self) -> i64 {
+    fn solve0(&self) -> impl Solution {
         self.rotations
             .iter()
             .map(|(d, n)| d * n)
@@ -27,7 +27,7 @@ impl Day for Day1 {
             .1
     }
 
-    fn solve1(&self) -> i64 {
+    fn solve1(&self) -> impl Solution {
         self.rotations
             .iter()
             .flat_map(|(d, n)| [*d].repeat(*n as usize))

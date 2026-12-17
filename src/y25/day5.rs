@@ -1,4 +1,4 @@
-use crate::day::Day;
+use crate::day::{Day, Solution};
 use std::ops::RangeInclusive;
 use std::str::FromStr;
 
@@ -25,14 +25,14 @@ impl Day for Day5 {
         Self { fresh, available }
     }
 
-    fn solve0(&self) -> i64 {
+    fn solve0(&self) -> impl Solution {
         self.available
             .iter()
             .filter(|&n| self.fresh.iter().any(|r| r.contains(n)))
-            .count() as i64
+            .count()
     }
 
-    fn solve1(&self) -> i64 {
+    fn solve1(&self) -> impl Solution {
         let mut ranges = self.fresh.clone();
         ranges.sort_by_key(|r| *r.start());
 
@@ -48,6 +48,6 @@ impl Day for Day5 {
         }
         merged.push(prev);
 
-        merged.iter().map(|r| r.end() - r.start() + 1).sum()
+        merged.iter().map(|r| r.end() - r.start() + 1).sum::<i64>()
     }
 }
